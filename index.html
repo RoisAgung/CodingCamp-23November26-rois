@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Expense &amp; Budget Visualizer</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <h1>Expense &amp; Budget Visualizer</h1>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle dark/light mode">🌙</button>
+    </header>
+
+    <section class="card balance-card" aria-live="polite">
+      <span class="label">Total Balance (Spent)</span>
+      <strong id="total-balance">Rp 0</strong>
+    </section>
+
+    <section class="card">
+      <h2>Add Transaction</h2>
+      <form id="expense-form" novalidate>
+        <label for="item-name">Item Name</label>
+        <input id="item-name" type="text" placeholder="e.g. Lunch" autocomplete="off">
+
+        <label for="item-amount">Amount (Rp)</label>
+        <input id="item-amount" type="number" min="1" step="any" inputmode="decimal" placeholder="e.g. 25000">
+
+        <label for="item-category">Category</label>
+        <select id="item-category"></select>
+
+        <div class="custom-category">
+          <input id="new-category" type="text" placeholder="New category" maxlength="20" autocomplete="off">
+          <button id="add-category" class="btn-secondary" type="button">+ Add</button>
+        </div>
+
+        <p id="form-error" class="error" role="alert"></p>
+        <button type="submit" class="btn-primary">Add Transaction</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Spending by Category</h2>
+      <div class="chart-wrap">
+        <canvas id="category-chart" aria-label="Pie chart of spending by category" role="img"></canvas>
+        <p id="chart-empty" class="empty">No data yet. Add a transaction to see the chart.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="list-header">
+        <h2>Transactions</h2>
+        <select id="sort-by" aria-label="Sort transactions">
+          <option value="newest">Newest first</option>
+          <option value="amount-desc">Amount: high to low</option>
+          <option value="amount-asc">Amount: low to high</option>
+          <option value="category">Category (A–Z)</option>
+        </select>
+      </div>
+      <ul id="transaction-list" class="transaction-list"></ul>
+      <p id="list-empty" class="empty">No transactions yet.</p>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
